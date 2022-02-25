@@ -1,0 +1,7 @@
+:figure-caption!:
+
+Welcome to the `mkvimball-sh` wiki!
+
+.Jez Arnold, https://creativecommons.org/licenses/by-sa/2.0[CC BY-SA 2.0], via Wikimedia Commons
+[link=https://commons.wikimedia.org/wiki/File:Tumbleweed_rolling.jpg]
+image::https://upload.wikimedia.org/wikipedia/commons/f/fa/Tumbleweed_rolling.jpg[Tumbleweed rolling]
