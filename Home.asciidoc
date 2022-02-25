@@ -2,6 +2,6 @@
 
 Welcome to the `mkvimball-sh` wiki!
 
-.Jez Arnold, https://creativecommons.org/licenses/by-sa/2.0[CC BY-SA 2.0], via Wikimedia Commons
+.https://www.flickr.com/people/jezarnold/[Jez Arnold,title=About Jez Arnold - Flickr], https://creativecommons.org/licenses/by-sa/2.0[CC BY-SA 2.0,title=Creative Commons - Attribution-ShareAlike 2.0 Generic], via Wikimedia Commons
 [link=https://commons.wikimedia.org/wiki/File:Tumbleweed_rolling.jpg]
-image::https://upload.wikimedia.org/wikipedia/commons/f/fa/Tumbleweed_rolling.jpg[Tumbleweed rolling]
+image::https://upload.wikimedia.org/wikipedia/commons/f/fa/Tumbleweed_rolling.jpg[Tumbleweed rolling over a dirt road under a blue sky.]
