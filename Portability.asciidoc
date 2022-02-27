@@ -1,0 +1,121 @@
+:backtick: `
+:link-autoconf-assign: [https://www.gnu.org/software/autoconf/manual/autoconf-2.71/html_node/Assignments.html[1,title=Autoconf Manual - Portable Shell Programming - Assignments]]
+:link-mascheck-bourne: [https://www.in-ulm.de/~mascheck/bourne/[2,title=~sven_mascheck/ - The Traditional Bourne Shell Family]]
+:link-mascheck-cmdsubst: [https://www.in-ulm.de/~mascheck/various/cmd-subst/[3,title=~sven_mascheck/ - {quot}$( ){quot} command substitution vs. embedded {quot}){quot}]]
+:link-autoconf-subst: [https://www.gnu.org/software/autoconf/manual/autoconf-2.71/html_node/Shell-Substitutions.html[4,title=Autoconf Manual - Portable Shell Programming - Shell Substitutions]]
+:link-lintsh: [https://code.dogmap.org/lintsh/[5,title=Paul Jarc's software - lintsh]]
+:link-mascheck-bourneargs: [https://www.in-ulm.de/~mascheck/various/bourne_args/[6,title=~sven_mascheck/ - What does ${1+{quot}$@{quot}} mean]]
+:link-autoconf-builtins: [https://www.gnu.org/software/autoconf/manual/autoconf-2.71/html_node/Limitations-of-Builtins.html[7,title=Autoconf Manual - Portable Shell Programming - Limitations of Shell Builtins]]
+:link-mascheck-echoprintf: [https://www.in-ulm.de/~mascheck/various/echo+printf/[8,title=~sven_mascheck/ - echo(1) and printf(1)]]
+:link-mascheck-sethyphen: [https://www.in-ulm.de/~mascheck/bourne/set-.html[9,title=~sven_mascheck/ - Separating arguments from options]]
+
+
+Since `mkvimball-sh` is such a simple project, my secondary goal is to
+make it portable to the point of absurdity.  "Could this work on UNIX
+System{nbsp}III?" is a practical concern for approximately no one.
+
+These are some notes on portability issues and idioms relevant to
+`mkvimball-sh` specifically.  They are meant to keep the source code
+from becoming 99% comments, not to be a comprehensive reference for
+excessively portable shell scripting.  (For that, explore the linked
+resources.)
+
+
+== Assignments
+
+* The exit status of `var={backtick}cmd{backtick}` is always zero on QNX
+4.25.^{link-autoconf-assign}^  Mitigate this by validating the variable
+contents to a satisfactory degree.  For example:
++
+[source,sh]
+var=`cmd` && test "x$var" != x
+
+
+== Substitutions
+
+* Other than Schily,^{link-mascheck-bourne}^ traditional Bourne shells
+do not implement the `$(...)` syntax for command
+substitutions.^{link-mascheck-cmdsubst}{link-autoconf-subst}{link-lintsh}^
+Use `{backtick}...{backtick}` instead.
+
+* If there are no positional parameters, pre-SVR3 shells and most
+derivatives^{link-mascheck-bourne}^ expand `"$@"` to one empty word
+instead of zero
+words.^{link-autoconf-subst}{link-lintsh}{link-mascheck-bourneargs}^
+The traditional workaround, `${1+"$@"}`, gets word-split by pre-4.3.0
+zsh in sh emulation
+mode.^{link-autoconf-subst}{link-lintsh}{link-mascheck-bourneargs}^
+Instead use:^{link-autoconf-subst}{link-lintsh}^
++
+[source,sh]
+----
+case $# in
+  0) cmd ;;
+  *) cmd "$@" ;;
+esac
+----
+
+
+== Utilities
+
+* `echo` is only portable if invoked without flags or C-style escape
+sequences.^{link-lintsh}{link-autoconf-builtins}{link-mascheck-echoprintf}^
+Instead of `echo{nbsp}"$var"`, use:^{link-autoconf-builtins}^
++
+--
+[source,sh]
+cat <<EOF
+$foovar
+EOF
+
+Instead of `echo{nbsp}"$var"{nbsp}|{nbsp}cmd`, use:
+
+[source,sh]
+cmd <<EOF
+$foovar
+EOF
+--
+
+* Systems preceding Version 9 Unix lack
+`printf`.^{link-mascheck-echoprintf}^  On Solaris 2.5.1 through 10,
+`/usr/bin/printf` cannot handle large outputs
+reliably.^{link-autoconf-builtins}^  Instead of
+`printf{nbsp}%s\\n{nbsp}"$var"`, use:^{link-autoconf-builtins}^
++
+--
+[source,sh]
+cat <<EOF
+$foovar
+EOF
+
+Instead of `printf{nbsp}%s\\n{nbsp}"$var"{nbsp}|{nbsp}cmd`, use:
+
+[source,sh]
+cmd <<EOF
+$foovar
+EOF
+
+(I haven't come across a generically satisfactory alternative for
+`printf{nbsp}%s{nbsp}"$var"`, but I haven't needed one.)
+--
+
+* In the Version 7 Unix shell and most
+derivatives^{link-mascheck-bourne}^, `set` does not treat `--` as
+a delimiter between options and operands.^{link-mascheck-sethyphen}^
+Instead of `set{nbsp}--{nbsp}-arg`,
+use:^{link-autoconf-builtins}{link-mascheck-sethyphen}^
++
+--
+[source,sh]
+set x -arg
+shift
+
+Even in updated Bourne shells, `set{nbsp}--` (without operands) does not
+clear or otherwise modify the positional
+parameters.^{link-lintsh}{link-mascheck-sethyphen}^  Instead,
+use:^{link-lintsh}{link-autoconf-builtins}{link-mascheck-sethyphen}^
+
+[source,sh]
+set x
+shift
+--
