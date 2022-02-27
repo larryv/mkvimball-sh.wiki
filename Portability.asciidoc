@@ -1,13 +1,27 @@
 :backtick: `
-:link-autoconf-assign: [https://www.gnu.org/software/autoconf/manual/autoconf-2.71/html_node/Assignments.html[1,title=Autoconf Manual - Portable Shell Programming - Assignments]]
-:link-mascheck-bourne: [https://www.in-ulm.de/~mascheck/bourne/[2,title=~sven_mascheck/ - The Traditional Bourne Shell Family]]
-:link-mascheck-cmdsubst: [https://www.in-ulm.de/~mascheck/various/cmd-subst/[3,title=~sven_mascheck/ - {quot}$( ){quot} command substitution vs. embedded {quot}){quot}]]
-:link-autoconf-subst: [https://www.gnu.org/software/autoconf/manual/autoconf-2.71/html_node/Shell-Substitutions.html[4,title=Autoconf Manual - Portable Shell Programming - Shell Substitutions]]
-:link-lintsh: [https://code.dogmap.org/lintsh/[5,title=Paul Jarc's software - lintsh]]
-:link-mascheck-bourneargs: [https://www.in-ulm.de/~mascheck/various/bourne_args/[6,title=~sven_mascheck/ - What does ${1+{quot}$@{quot}} mean]]
-:link-autoconf-builtins: [https://www.gnu.org/software/autoconf/manual/autoconf-2.71/html_node/Limitations-of-Builtins.html[7,title=Autoconf Manual - Portable Shell Programming - Limitations of Shell Builtins]]
-:link-mascheck-echoprintf: [https://www.in-ulm.de/~mascheck/various/echo+printf/[8,title=~sven_mascheck/ - echo(1) and printf(1)]]
-:link-mascheck-sethyphen: [https://www.in-ulm.de/~mascheck/bourne/set-.html[9,title=~sven_mascheck/ - Separating arguments from options]]
+:autoconf-title-prefix: Autoconf Manual - Portable Shell Programming
+:autoconf-url-prefix: https://www.gnu.org/software/autoconf/manual/autoconf-2.71/html_node
+:mascheck-title-prefix: ~sven_mascheck/
+:mascheck-url-prefix: https://www.in-ulm.de/~mascheck
+:link-autoconf-assign: [{autoconf-url-prefix}/Assignments.html[1, \
+    title={autoconf-title-prefix} - Assignments]]
+:link-mascheck-bourne: [{mascheck-url-prefix}/bourne/[2, \
+    title={mascheck-title-prefix} - The Traditional Bourne Shell Family]]
+:link-mascheck-cmdsubst: [{mascheck-url-prefix}/various/cmd-subst/[3, \
+    title={mascheck-title-prefix} \
+          - {quot}$( ){quot} command substitution vs. embedded {quot}){quot}]]
+:link-autoconf-subst: [{autoconf-url-prefix}/Shell-Substitutions.html[4, \
+    title={autoconf-title-prefix} - Shell Substitutions]]
+:link-lintsh: [https://code.dogmap.org/lintsh/[5, \
+    title=Paul Jarc's software - lintsh]]
+:link-mascheck-bourneargs: [{mascheck-url-prefix}/various/bourne_args/[6, \
+    title={mascheck-title-prefix} - What does ${1+{quot}$@{quot}} mean]]
+:link-autoconf-builtins: [{autoconf-url-prefix}/Limitations-of-Builtins.html[7, \
+    title={autoconf-title-prefix} - Limitations of Shell Builtins]]
+:link-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[8, \
+    title={mascheck-title-prefix} - echo(1) and printf(1)]]
+:link-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[9, \
+    title={mascheck-title-prefix} - Separating arguments from options]]
 
 
 Since `mkvimball-sh` is such a simple project, my secondary goal is to
