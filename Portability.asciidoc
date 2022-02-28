@@ -37,11 +37,15 @@
     title={autoconf-title-prefix} - Limitations of Shell Builtins]]
 :ref-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[8, \
     title={mascheck-title-prefix} - echo(1) and printf(1)]]
-:ref-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[9, \
+:ref-wooledge-faq035: [https://mywiki.wooledge.org/BashFAQ/035[9, \
+    title=Greg's Wiki - BashFAQ/035 \
+          - How can I handle command-line options and arguments in my \
+            script easily?]]
+:ref-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[10, \
     title={mascheck-title-prefix} - Separating arguments from options]]
-:ref-autoconf-vars: [{autoconf-url-prefix}/Special-Shell-Variables.html[10, \
+:ref-autoconf-vars: [{autoconf-url-prefix}/Special-Shell-Variables.html[11, \
     title={autoconf-title-prefix} - Special Shell Variables]]
-:ref-mascheck-ifs: [{mascheck-url-prefix}/various/ifs[11, \
+:ref-mascheck-ifs: [{mascheck-url-prefix}/various/ifs[12, \
     title={mascheck-title-prefix} \
           - IFS handling in various shells concerning $* and $@]]
 
@@ -114,6 +118,10 @@ cmd <<EOF
 $foovar
 EOF
 --
+
+* Pre-SVR3 shells and derivatives lack
+`getopts`.^{ref-mascheck-bourne}^  Process options
+manually.^{ref-wooledge-faq035}^
 
 * Systems preceding Version 9 Unix lack
 `printf`.^{ref-mascheck-echoprintf}^  On Solaris 2.5.1 through 10,
