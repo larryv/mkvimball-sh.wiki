@@ -142,6 +142,34 @@ set x
 shift
 --
 
+* Pre-SVR2 shells and derivatives lack
+`unset`.^{ref-mascheck-bourne}{ref-autoconf-builtins}^  For some
+variables, setting an empty or default value^{ref-autoconf-vars}^ works
+just as well.  For others, it may be feasible to use a proxy variable:
++
+--
+[source,sh]
+----
+# initialize
+var_is_set=no
+
+# cmd1 not executed, even if var is imported
+test "$var_is_set" = yes && cmd1 "$var"
+
+var=$possibly_empty_value
+var_is_set=yes
+
+# cmd2 executed
+test "$var_is_set" = yes && cmd2 "$var"
+
+# fake "unset"
+var_is_set=no
+
+# cmd3 not executed
+test "$var_is_set" = yes && cmd3 "$var"
+----
+--
+
 
 ifndef::env-github[[#variables]]
 == Variables
