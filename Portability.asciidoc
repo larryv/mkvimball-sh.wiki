@@ -22,6 +22,11 @@
     title={mascheck-title-prefix} - echo(1) and printf(1)]]
 :link-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[9, \
     title={mascheck-title-prefix} - Separating arguments from options]]
+:link-autoconf-vars: [{autoconf-url-prefix}/Special-Shell-Variables.html[10, \
+    title={autoconf-title-prefix} - Special Shell Variables]]
+:link-mascheck-ifs: [{mascheck-url-prefix}/various/ifs[11, \
+    title={mascheck-title-prefix} \
+          - IFS handling in various shells concerning $* and $@]]
 
 
 Since `mkvimball-sh` is such a simple project, my secondary goal is to
@@ -68,6 +73,9 @@ case $# in
   *) cmd "$@" ;;
 esac
 ----
+
+* In traditional Bourne shells, `"$@"` is affected by `IFS`; see
+<<variables>>.
 
 
 == Utilities
@@ -132,4 +140,35 @@ use:^{link-lintsh}{link-autoconf-builtins}{link-mascheck-sethyphen}^
 [source,sh]
 set x
 shift
+--
+
+
+ifndef::env-github[[#variables]]
+== Variables
+
+* Most traditional Bourne shells import `IFS` from the
+environment.^{link-mascheck-bourne}{link-autoconf-vars}^
++
+--
+Bourne shells use `IFS` to word-split all unquoted strings, not just the
+results of unquoted expansions.^{link-lintsh}^
+
+If `IFS` does not contain a space,^{link-mascheck-bourneargs}^
+Bourne shells expand `"$@"` just like `"$*"` -- as one word comprising
+the positional parameters separated by single spaces.^{link-lintsh}^
+
+Avoid all of this by explicitly resetting `IFS` to its default value:
+
+[source,sh]
+----
+lf='
+'
+sp=' '
+tab='	'
+
+IFS=$sp$tab$lf
+----
+
+(Unsetting it does not work in Bourne shells and some older
+Bourne-compatible ones.^{link-mascheck-ifs}^)
 --
