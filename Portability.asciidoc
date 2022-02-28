@@ -3,28 +3,28 @@
 :autoconf-url-prefix: https://www.gnu.org/software/autoconf/manual/autoconf-2.71/html_node
 :mascheck-title-prefix: ~sven_mascheck/
 :mascheck-url-prefix: https://www.in-ulm.de/~mascheck
-:link-autoconf-assign: [{autoconf-url-prefix}/Assignments.html[1, \
+:ref-autoconf-assign: [{autoconf-url-prefix}/Assignments.html[1, \
     title={autoconf-title-prefix} - Assignments]]
-:link-mascheck-bourne: [{mascheck-url-prefix}/bourne/[2, \
+:ref-mascheck-bourne: [{mascheck-url-prefix}/bourne/[2, \
     title={mascheck-title-prefix} - The Traditional Bourne Shell Family]]
-:link-mascheck-cmdsubst: [{mascheck-url-prefix}/various/cmd-subst/[3, \
+:ref-mascheck-cmdsubst: [{mascheck-url-prefix}/various/cmd-subst/[3, \
     title={mascheck-title-prefix} \
           - {quot}$( ){quot} command substitution vs. embedded {quot}){quot}]]
-:link-autoconf-subst: [{autoconf-url-prefix}/Shell-Substitutions.html[4, \
+:ref-autoconf-subst: [{autoconf-url-prefix}/Shell-Substitutions.html[4, \
     title={autoconf-title-prefix} - Shell Substitutions]]
-:link-lintsh: [https://code.dogmap.org/lintsh/[5, \
+:ref-lintsh: [https://code.dogmap.org/lintsh/[5, \
     title=Paul Jarc's software - lintsh]]
-:link-mascheck-bourneargs: [{mascheck-url-prefix}/various/bourne_args/[6, \
+:ref-mascheck-bourneargs: [{mascheck-url-prefix}/various/bourne_args/[6, \
     title={mascheck-title-prefix} - What does ${1+{quot}$@{quot}} mean]]
-:link-autoconf-builtins: [{autoconf-url-prefix}/Limitations-of-Builtins.html[7, \
+:ref-autoconf-builtins: [{autoconf-url-prefix}/Limitations-of-Builtins.html[7, \
     title={autoconf-title-prefix} - Limitations of Shell Builtins]]
-:link-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[8, \
+:ref-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[8, \
     title={mascheck-title-prefix} - echo(1) and printf(1)]]
-:link-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[9, \
+:ref-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[9, \
     title={mascheck-title-prefix} - Separating arguments from options]]
-:link-autoconf-vars: [{autoconf-url-prefix}/Special-Shell-Variables.html[10, \
+:ref-autoconf-vars: [{autoconf-url-prefix}/Special-Shell-Variables.html[10, \
     title={autoconf-title-prefix} - Special Shell Variables]]
-:link-mascheck-ifs: [{mascheck-url-prefix}/various/ifs[11, \
+:ref-mascheck-ifs: [{mascheck-url-prefix}/various/ifs[11, \
     title={mascheck-title-prefix} \
           - IFS handling in various shells concerning $* and $@]]
 
@@ -43,7 +43,7 @@ resources.)
 == Assignments
 
 * The exit status of `var={backtick}cmd{backtick}` is always zero on QNX
-4.25.^{link-autoconf-assign}^  Mitigate this by validating the variable
+4.25.^{ref-autoconf-assign}^  Mitigate this by validating the variable
 contents to a satisfactory degree.  For example:
 +
 [source,sh]
@@ -52,19 +52,19 @@ var=`cmd` && test "x$var" != x
 
 == Substitutions
 
-* Other than Schily,^{link-mascheck-bourne}^ traditional Bourne shells
-do not implement the `$(...)` syntax for command
-substitutions.^{link-mascheck-cmdsubst}{link-autoconf-subst}{link-lintsh}^
+* Other than Schily,^{ref-mascheck-bourne}^ traditional Bourne shells do
+not implement the `$(...)` syntax for command
+substitutions.^{ref-mascheck-cmdsubst}{ref-autoconf-subst}{ref-lintsh}^
 Use `{backtick}...{backtick}` instead.
 
 * If there are no positional parameters, pre-SVR3 shells and most
-derivatives^{link-mascheck-bourne}^ expand `"$@"` to one empty word
+derivatives^{ref-mascheck-bourne}^ expand `"$@"` to one empty word
 instead of zero
-words.^{link-autoconf-subst}{link-lintsh}{link-mascheck-bourneargs}^
+words.^{ref-autoconf-subst}{ref-lintsh}{ref-mascheck-bourneargs}^
 The traditional workaround, `${1+"$@"}`, gets word-split by pre-4.3.0
 zsh in sh emulation
-mode.^{link-autoconf-subst}{link-lintsh}{link-mascheck-bourneargs}^
-Instead use:^{link-autoconf-subst}{link-lintsh}^
+mode.^{ref-autoconf-subst}{ref-lintsh}{ref-mascheck-bourneargs}^
+Instead use:^{ref-autoconf-subst}{ref-lintsh}^
 +
 [source,sh]
 ----
@@ -81,8 +81,8 @@ esac
 == Utilities
 
 * `echo` is only portable if invoked without flags or C-style escape
-sequences.^{link-lintsh}{link-autoconf-builtins}{link-mascheck-echoprintf}^
-Instead of `echo{nbsp}"$var"`, use:^{link-autoconf-builtins}^
+sequences.^{ref-lintsh}{ref-autoconf-builtins}{ref-mascheck-echoprintf}^
+Instead of `echo{nbsp}"$var"`, use:^{ref-autoconf-builtins}^
 +
 --
 [source,sh]
@@ -99,10 +99,10 @@ EOF
 --
 
 * Systems preceding Version 9 Unix lack
-`printf`.^{link-mascheck-echoprintf}^  On Solaris 2.5.1 through 10,
+`printf`.^{ref-mascheck-echoprintf}^  On Solaris 2.5.1 through 10,
 `/usr/bin/printf` cannot handle large outputs
-reliably.^{link-autoconf-builtins}^  Instead of
-`printf{nbsp}%s\\n{nbsp}"$var"`, use:^{link-autoconf-builtins}^
+reliably.^{ref-autoconf-builtins}^  Instead of
+`printf{nbsp}%s\\n{nbsp}"$var"`, use:^{ref-autoconf-builtins}^
 +
 --
 [source,sh]
@@ -122,10 +122,10 @@ EOF
 --
 
 * In the Version 7 Unix shell and most
-derivatives^{link-mascheck-bourne}^, `set` does not treat `--` as
-a delimiter between options and operands.^{link-mascheck-sethyphen}^
+derivatives^{ref-mascheck-bourne}^, `set` does not treat `--` as
+a delimiter between options and operands.^{ref-mascheck-sethyphen}^
 Instead of `set{nbsp}--{nbsp}-arg`,
-use:^{link-autoconf-builtins}{link-mascheck-sethyphen}^
+use:^{ref-autoconf-builtins}{ref-mascheck-sethyphen}^
 +
 --
 [source,sh]
@@ -134,8 +134,8 @@ shift
 
 Even in updated Bourne shells, `set{nbsp}--` (without operands) does not
 clear or otherwise modify the positional
-parameters.^{link-lintsh}{link-mascheck-sethyphen}^  Instead,
-use:^{link-lintsh}{link-autoconf-builtins}{link-mascheck-sethyphen}^
+parameters.^{ref-lintsh}{ref-mascheck-sethyphen}^  Instead,
+use:^{ref-lintsh}{ref-autoconf-builtins}{ref-mascheck-sethyphen}^
 
 [source,sh]
 set x
@@ -147,15 +147,15 @@ ifndef::env-github[[#variables]]
 == Variables
 
 * Most traditional Bourne shells import `IFS` from the
-environment.^{link-mascheck-bourne}{link-autoconf-vars}^
+environment.^{ref-mascheck-bourne}{ref-autoconf-vars}^
 +
 --
 Bourne shells use `IFS` to word-split all unquoted strings, not just the
-results of unquoted expansions.^{link-lintsh}^
+results of unquoted expansions.^{ref-lintsh}^
 
-If `IFS` does not contain a space,^{link-mascheck-bourneargs}^
-Bourne shells expand `"$@"` just like `"$*"` -- as one word comprising
-the positional parameters separated by single spaces.^{link-lintsh}^
+If `IFS` does not contain a space,^{ref-mascheck-bourneargs}^ Bourne
+shells expand `"$@"` just like `"$*"` -- as one word comprising the
+positional parameters separated by single spaces.^{ref-lintsh}^
 
 Avoid all of this by explicitly resetting `IFS` to its default value:
 
@@ -170,5 +170,5 @@ IFS=$sp$tab$lf
 ----
 
 (Unsetting it does not work in Bourne shells and some older
-Bourne-compatible ones.^{link-mascheck-ifs}^)
+Bourne-compatible ones.^{ref-mascheck-ifs}^)
 --
