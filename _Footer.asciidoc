@@ -1,3 +1,20 @@
+// _Footer.asciidoc
+// ----------------
+//
+// SPDX-License-Identifier: CC0-1.0
+//
+// Written in 2022 by Lawrence Velázquez <vq@larryv.me>.
+//
+// To the extent possible under law, the author(s) have dedicated all
+// copyright and related and neighboring rights to this work to the
+// public domain worldwide.  This work is published from the United
+// States of America.
+//
+// You should have received a copy of the CC0 Public Domain Dedication
+// along with this work.  If not, see
+// <https://creativecommons.org/publicdomain/zero/1.0/>.
+
+
 To the extent possible under law, the author
 https://creativecommons.org/publicdomain/zero/1.0/[has waived all copyright and related or neighboring rights,title=Creative Commons - CC0 1.0 Universal Public Domain Dedication]
 to the `mkvimball-sh` wiki.  This work is published from the United
