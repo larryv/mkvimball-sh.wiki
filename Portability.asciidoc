@@ -41,9 +41,8 @@
 :ref-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[8, \
     title={mascheck-title-prefix} - echo(1) and printf(1)]]
 :ref-wooledge-faq035: [https://mywiki.wooledge.org/BashFAQ/035[9, \
-    title=Greg's Wiki - BashFAQ/035 \
-          - How can I handle command-line options and arguments in my \
-            script easily?]]
+    title=Greg's Wiki - BashFAQ/035 - How can I handle command-line \
+          options and arguments in my script easily?]]
 :ref-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[10, \
     title={mascheck-title-prefix} - Separating arguments from options]]
 :ref-posix-test: [{posix-url-prefix}/utilities/test.html[11, \
@@ -100,12 +99,10 @@ mode.^{ref-autoconf-subst}{ref-lintsh}{ref-mascheck-bourneargs}^
 Instead use:^{ref-autoconf-subst}{ref-lintsh}^
 +
 [source]
-----
 case $# in
-  0) cmd ;;
-  *) cmd "$@" ;;
+    0) cmd ;;
+    *) cmd "$@" ;;
 esac
-----
 
 * In traditional Bourne shells, `"$@"` is affected by `IFS`; see
 <<variables>>.
@@ -210,7 +207,6 @@ test "x$var1" != "x$var2"
 variables, setting an empty or default value^{ref-autoconf-vars}^ works
 just as well.  For others, it may be feasible to use a proxy variable:
 +
---
 ----
 # initialize
 var_is_set=no
@@ -230,7 +226,6 @@ var_is_set=no
 # cmd3 not executed
 test "$var_is_set" = yes && cmd3 "$var"
 ----
---
 
 
 ifndef::env-github[[#variables]]
