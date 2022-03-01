@@ -117,14 +117,14 @@ Instead of `echo{nbsp}"$var"`, use:^{ref-autoconf-builtins}^
 --
 [source]
 cat <<EOF
-$foovar
+$var
 EOF
 
 Instead of `echo{nbsp}"$var"{nbsp}|{nbsp}cmd`, use:
 
 [source]
 cmd <<EOF
-$foovar
+$var
 EOF
 --
 
@@ -141,14 +141,14 @@ reliably.^{ref-autoconf-builtins}^  Instead of
 --
 [source]
 cat <<EOF
-$foovar
+$var
 EOF
 
 Instead of `printf{nbsp}%s\\n{nbsp}"$var"{nbsp}|{nbsp}cmd`, use:
 
 [source]
 cmd <<EOF
-$foovar
+$var
 EOF
 
 (I haven't come across a generically satisfactory alternative for
