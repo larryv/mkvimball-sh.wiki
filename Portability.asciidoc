@@ -15,6 +15,7 @@
 // <https://creativecommons.org/publicdomain/zero/1.0/>.
 
 
+:source-language: sh
 :backtick: `
 :autoconf-title-prefix: Autoconf Manual - Portable Shell Programming
 :autoconf-url-prefix: https://www.gnu.org/software/autoconf/manual/autoconf-2.71/html_node
@@ -67,7 +68,7 @@ resources.)
 4.25.^{ref-autoconf-assign}^  Mitigate this by validating the variable
 contents to a satisfactory degree.  For example:
 +
-[source,sh]
+[source]
 var=`cmd` && test "x$var" != x
 
 
@@ -87,7 +88,7 @@ zsh in sh emulation
 mode.^{ref-autoconf-subst}{ref-lintsh}{ref-mascheck-bourneargs}^
 Instead use:^{ref-autoconf-subst}{ref-lintsh}^
 +
-[source,sh]
+[source]
 ----
 case $# in
   0) cmd ;;
@@ -106,14 +107,14 @@ sequences.^{ref-lintsh}{ref-autoconf-builtins}{ref-mascheck-echoprintf}^
 Instead of `echo{nbsp}"$var"`, use:^{ref-autoconf-builtins}^
 +
 --
-[source,sh]
+[source]
 cat <<EOF
 $foovar
 EOF
 
 Instead of `echo{nbsp}"$var"{nbsp}|{nbsp}cmd`, use:
 
-[source,sh]
+[source]
 cmd <<EOF
 $foovar
 EOF
@@ -130,14 +131,14 @@ reliably.^{ref-autoconf-builtins}^  Instead of
 `printf{nbsp}%s\\n{nbsp}"$var"`, use:^{ref-autoconf-builtins}^
 +
 --
-[source,sh]
+[source]
 cat <<EOF
 $foovar
 EOF
 
 Instead of `printf{nbsp}%s\\n{nbsp}"$var"{nbsp}|{nbsp}cmd`, use:
 
-[source,sh]
+[source]
 cmd <<EOF
 $foovar
 EOF
@@ -153,7 +154,7 @@ Instead of `set{nbsp}--{nbsp}-arg`,
 use:^{ref-autoconf-builtins}{ref-mascheck-sethyphen}^
 +
 --
-[source,sh]
+[source]
 set x -arg
 shift
 
@@ -162,7 +163,7 @@ clear or otherwise modify the positional
 parameters.^{ref-lintsh}{ref-mascheck-sethyphen}^  Instead,
 use:^{ref-lintsh}{ref-autoconf-builtins}{ref-mascheck-sethyphen}^
 
-[source,sh]
+[source]
 set x
 shift
 --
@@ -173,7 +174,6 @@ variables, setting an empty or default value^{ref-autoconf-vars}^ works
 just as well.  For others, it may be feasible to use a proxy variable:
 +
 --
-[source,sh]
 ----
 # initialize
 var_is_set=no
@@ -212,7 +212,6 @@ positional parameters separated by single spaces.^{ref-lintsh}^
 
 Avoid all of this by explicitly resetting `IFS` to its default value:
 
-[source,sh]
 ----
 lf='
 '
