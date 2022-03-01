@@ -16,7 +16,6 @@
 
 
 :source-language: sh
-:backtick: `
 :autoconf-title-prefix: Autoconf Manual - Portable Shell Programming
 :autoconf-url-prefix: https://www.gnu.org/software/autoconf/manual/autoconf-2.71/html_node
 :mascheck-title-prefix: ~sven_mascheck/
