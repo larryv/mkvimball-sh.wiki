@@ -21,6 +21,8 @@
 :autoconf-url-prefix: https://www.gnu.org/software/autoconf/manual/autoconf-2.71/html_node
 :mascheck-title-prefix: ~sven_mascheck/
 :mascheck-url-prefix: https://www.in-ulm.de/~mascheck
+:posix-title-prefix: POSIX.1-2017
+:posix-url-prefix: https://pubs.opengroup.org/onlinepubs/9699919799
 :ref-autoconf-assign: [{autoconf-url-prefix}/Assignments.html[1, \
     title={autoconf-title-prefix} - Assignments]]
 :ref-mascheck-bourne: [{mascheck-url-prefix}/bourne/[2, \
@@ -44,9 +46,18 @@
             script easily?]]
 :ref-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[10, \
     title={mascheck-title-prefix} - Separating arguments from options]]
-:ref-autoconf-vars: [{autoconf-url-prefix}/Special-Shell-Variables.html[11, \
+:ref-posix-test: [{posix-url-prefix}/utilities/test.html[11, \
+    title="{posix-title-prefix} \
+           - Volume 3, Chapter 4 ({quot}Utilities: test{quot})"]]
+:ref-mascheck-test: [{mascheck-url-prefix}/various/test/[12, \
+    title={mascheck-title-prefix} \
+          - {quot}test{quot} operator robustness in various shells]]
+:ref-xhack: [https://www.vidarholen.net/contents/blog/?p=1035[13, \
+    title=Vidar's Blog - What exactly was the point of \
+            [ {quot}x$var{quot} = {quot}xval{quot} \]?]]
+:ref-autoconf-vars: [{autoconf-url-prefix}/Special-Shell-Variables.html[14, \
     title={autoconf-title-prefix} - Special Shell Variables]]
-:ref-mascheck-ifs: [{mascheck-url-prefix}/various/ifs[12, \
+:ref-mascheck-ifs: [{mascheck-url-prefix}/various/ifs[15, \
     title={mascheck-title-prefix} \
           - IFS handling in various shells concerning $* and $@]]
 
@@ -166,6 +177,32 @@ use:^{ref-lintsh}{ref-autoconf-builtins}{ref-mascheck-sethyphen}^
 [source]
 set x
 shift
+--
+
+* Version 7 Unix (and possibly derivatives) only has `test`, not
+`[`.^{ref-mascheck-bourne}^
++
+--
+All of `test _str_`, `test ! _str_`, `test -n _str_`, `test -z _str_`,
+`test _str1_ = _str2_`, and `test _str1_ != _str2_` mishandle certain
+operands in one shell or
+another.^{ref-lintsh}{ref-autoconf-builtins}{ref-posix-test}{ref-mascheck-test}{ref-xhack}^
+When in doubt, use the
+"x-hack":^{ref-autoconf-builtins}{ref-posix-test}{ref-xhack}^
+
+----
+# test whether $var is empty or not
+test "x$var" = x
+test "x$var" != x
+
+# test whether $var is "val" or not
+test "x$var" = xval
+test "x$var" != xval
+
+# test $var1 against $var2
+test "x$var1" = "x$var2"
+test "x$var1" != "x$var2"
+----
 --
 
 * Pre-SVR2 shells and derivatives lack
