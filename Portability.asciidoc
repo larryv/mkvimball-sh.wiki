@@ -26,45 +26,45 @@
 :wooledge-url-prefix: https://mywiki.wooledge.org
 :ref-autoconf-assign: [{autoconf-url-prefix}/Assignments.html[1, \
     title={autoconf-title-prefix} - Assignments]]
-:ref-mascheck-bourne: [{mascheck-url-prefix}/bourne/[2, \
-    title={mascheck-title-prefix} - The Traditional Bourne Shell Family]]
-:ref-mascheck-cmdsubst: [{mascheck-url-prefix}/various/cmd-subst/[3, \
-    title={mascheck-title-prefix} \
-          - {quot}$( ){quot} command substitution vs. embedded {quot}){quot}]]
-:ref-autoconf-subst: [{autoconf-url-prefix}/Shell-Substitutions.html[4, \
-    title={autoconf-title-prefix} - Shell Substitutions]]
-:ref-lintsh: [https://code.dogmap.org/lintsh/[5, \
-    title=Paul Jarc's software - lintsh]]
-:ref-posix-shcmdlang: [{posix-url-prefix}/utilities/V3_chap02.html[6, \
-    title="{posix-title-prefix} \
-           - Volume 3, Chapter 2 ({quot}Shell Command Language{quot})"]]
-:ref-etalabs-shtricks: [https://www.etalabs.net/sh_tricks.html[7, \
-    title=Rich's sh (POSIX shell) tricks]]
-:ref-wooledge-faq074: [{wooledge-url-prefix}/BashFAQ/074[8, \
-    title={wooledge-title-prefix} - BashFAQ/074 - How do I get the \
-          effects of those nifty Bash Parameter Expansions in older shells?]]
-:ref-mascheck-bourneargs: [{mascheck-url-prefix}/various/bourne_args/[9, \
-    title={mascheck-title-prefix} - What does ${1+{quot}$@{quot}} mean]]
-:ref-autoconf-builtins: [{autoconf-url-prefix}/Limitations-of-Builtins.html[10, \
+:ref-autoconf-builtins: [{autoconf-url-prefix}/Limitations-of-Builtins.html[2, \
     title={autoconf-title-prefix} - Limitations of Shell Builtins]]
-:ref-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[11, \
+:ref-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[3, \
     title={mascheck-title-prefix} - echo(1) and printf(1)]]
-:ref-wooledge-faq035: [{wooledge-url-prefix}/BashFAQ/035[12, \
+:ref-lintsh: [https://code.dogmap.org/lintsh/[4, \
+    title=Paul Jarc's software - lintsh]]
+:ref-mascheck-bourne: [{mascheck-url-prefix}/bourne/[5, \
+    title={mascheck-title-prefix} - The Traditional Bourne Shell Family]]
+:ref-wooledge-faq035: [{wooledge-url-prefix}/BashFAQ/035[6, \
     title={wooledge-title-prefix} - BashFAQ/035 - How can I handle \
           command-line options and arguments in my script easily?]]
-:ref-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[13, \
+:ref-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[7, \
     title={mascheck-title-prefix} - Separating arguments from options]]
-:ref-posix-test: [{posix-url-prefix}/utilities/test.html[14, \
+:ref-posix-test: [{posix-url-prefix}/utilities/test.html[8, \
     title="{posix-title-prefix} \
            - Volume 3, Chapter 4 ({quot}Utilities: test{quot})"]]
-:ref-mascheck-test: [{mascheck-url-prefix}/various/test/[15, \
+:ref-mascheck-test: [{mascheck-url-prefix}/various/test/[9, \
     title={mascheck-title-prefix} \
           - {quot}test{quot} operator robustness in various shells]]
-:ref-xhack: [https://www.vidarholen.net/contents/blog/?p=1035[16, \
+:ref-xhack: [https://www.vidarholen.net/contents/blog/?p=1035[10, \
     title=Vidar's Blog - What exactly was the point of \
             [ {quot}x$var{quot} = {quot}xval{quot} \]?]]
-:ref-autoconf-vars: [{autoconf-url-prefix}/Special-Shell-Variables.html[17, \
+:ref-autoconf-vars: [{autoconf-url-prefix}/Special-Shell-Variables.html[11, \
     title={autoconf-title-prefix} - Special Shell Variables]]
+:ref-mascheck-cmdsubst: [{mascheck-url-prefix}/various/cmd-subst/[12, \
+    title={mascheck-title-prefix} \
+          - {quot}$( ){quot} command substitution vs. embedded {quot}){quot}]]
+:ref-autoconf-subst: [{autoconf-url-prefix}/Shell-Substitutions.html[13, \
+    title={autoconf-title-prefix} - Shell Substitutions]]
+:ref-posix-shcmdlang: [{posix-url-prefix}/utilities/V3_chap02.html[14, \
+    title="{posix-title-prefix} \
+           - Volume 3, Chapter 2 ({quot}Shell Command Language{quot})"]]
+:ref-etalabs-shtricks: [https://www.etalabs.net/sh_tricks.html[15, \
+    title=Rich's sh (POSIX shell) tricks]]
+:ref-wooledge-faq074: [{wooledge-url-prefix}/BashFAQ/074[16, \
+    title={wooledge-title-prefix} - BashFAQ/074 - How do I get the \
+          effects of those nifty Bash Parameter Expansions in older shells?]]
+:ref-mascheck-bourneargs: [{mascheck-url-prefix}/various/bourne_args/[17, \
+    title={mascheck-title-prefix} - What does ${1+{quot}$@{quot}} mean]]
 :ref-mascheck-ifs: [{mascheck-url-prefix}/various/ifs[18, \
     title={mascheck-title-prefix} \
           - IFS handling in various shells concerning $* and $@]]
@@ -96,7 +96,7 @@ var=`cmd` && test "x$var" != x
 == Commands
 
 * `echo` is only portable if invoked without flags or C-style escape
-sequences.^{ref-lintsh}{ref-autoconf-builtins}{ref-mascheck-echoprintf}^
+sequences.^{ref-autoconf-builtins}{ref-mascheck-echoprintf}{ref-lintsh}^
 Instead of `echo{nbsp}"$var"`, use:^{ref-autoconf-builtins}^
 +
 --
@@ -157,7 +157,7 @@ shift
 Even in updated Bourne shells, `set{nbsp}--` (without operands) does not
 clear or otherwise modify the positional
 parameters.^{ref-lintsh}{ref-mascheck-sethyphen}^  Instead,
-use:^{ref-lintsh}{ref-autoconf-builtins}{ref-mascheck-sethyphen}^
+use:^{ref-autoconf-builtins}{ref-lintsh}{ref-mascheck-sethyphen}^
 
 [source]
 set x
@@ -171,7 +171,7 @@ shift
 All of `test _str_`, `test ! _str_`, `test -n _str_`, `test -z _str_`,
 `test _str1_ = _str2_`, and `test _str1_ != _str2_` mishandle certain
 operands in one shell or
-another.^{ref-lintsh}{ref-autoconf-builtins}{ref-posix-test}{ref-mascheck-test}{ref-xhack}^
+another.^{ref-autoconf-builtins}{ref-lintsh}{ref-posix-test}{ref-mascheck-test}{ref-xhack}^
 When in doubt, use the
 "x-hack":^{ref-autoconf-builtins}{ref-posix-test}{ref-xhack}^
 
@@ -191,7 +191,7 @@ test "x$var1" != "x$var2"
 --
 
 * Pre-SVR2 shells and derivatives lack
-`unset`.^{ref-mascheck-bourne}{ref-autoconf-builtins}^  For some
+`unset`.^{ref-autoconf-builtins}{ref-mascheck-bourne}^  For some
 variables, setting an empty or default value^{ref-autoconf-vars}^ works
 just as well.  For others, it may be feasible to use a proxy variable:
 +
@@ -220,7 +220,7 @@ test "$var_is_set" = yes && cmd3 "$var"
 
 * Traditional Bourne shells (other than Schily^{ref-mascheck-bourne}^)
 do not implement the `$(...)` syntax for command
-substitution.^{ref-mascheck-cmdsubst}{ref-autoconf-subst}{ref-lintsh}^
+substitution.^{ref-lintsh}{ref-mascheck-cmdsubst}{ref-autoconf-subst}^
 Use `{backtick}...{backtick}` instead.
 
 * Trailing line feeds are removed from the result of command
@@ -273,11 +273,11 @@ modified and must be considered on a case-by-case basis.
 * If there are no positional parameters, pre-SVR3 shells and most
 derivatives^{ref-mascheck-bourne}^ expand `"$@"` to one empty word
 instead of zero
-words.^{ref-autoconf-subst}{ref-lintsh}{ref-mascheck-bourneargs}^
+words.^{ref-lintsh}{ref-autoconf-subst}{ref-mascheck-bourneargs}^
 The traditional workaround, `${1+"$@"}`, gets word-split by pre-4.3.0
 zsh in sh emulation
-mode.^{ref-autoconf-subst}{ref-lintsh}{ref-mascheck-bourneargs}^
-Instead use something like:^{ref-autoconf-subst}{ref-lintsh}^
+mode.^{ref-lintsh}{ref-autoconf-subst}{ref-mascheck-bourneargs}^
+Instead use something like:^{ref-lintsh}{ref-autoconf-subst}^
 +
 [source]
 case $# in
