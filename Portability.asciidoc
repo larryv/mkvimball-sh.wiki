@@ -30,41 +30,41 @@
     title={autoconf-title-prefix} - Limitations of Shell Builtins]]
 :ref-lintsh: [https://code.dogmap.org/lintsh/[3, \
     title=Paul Jarc's software - lintsh]]
-:ref-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[4, \
-    title={mascheck-title-prefix} - echo(1) and printf(1)]]
-:ref-mascheck-bourne: [{mascheck-url-prefix}/bourne/[5, \
+:ref-mascheck-bourne: [{mascheck-url-prefix}/bourne/[4, \
     title={mascheck-title-prefix} - The Traditional Bourne Shell Family]]
-:ref-wooledge-faq035: [{wooledge-url-prefix}/BashFAQ/035[6, \
-    title={wooledge-title-prefix} - BashFAQ/035 - How can I handle \
-          command-line options and arguments in my script easily?]]
-:ref-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[7, \
-    title={mascheck-title-prefix} - Separating arguments from options]]
-:ref-posix-test: [{posix-url-prefix}/utilities/test.html[8, \
-    title="{posix-title-prefix} \
-           - Volume 3, Chapter 4 ({quot}Utilities: test{quot})"]]
-:ref-mascheck-test: [{mascheck-url-prefix}/various/test/[9, \
-    title={mascheck-title-prefix} \
-          - {quot}test{quot} operator robustness in various shells]]
-:ref-xhack: [https://www.vidarholen.net/contents/blog/?p=1035[10, \
-    title=Vidar's Blog - What exactly was the point of \
-            [ {quot}x$var{quot} = {quot}xval{quot} \]?]]
-:ref-autoconf-vars: [{autoconf-url-prefix}/Special-Shell-Variables.html[11, \
-    title={autoconf-title-prefix} - Special Shell Variables]]
-:ref-mascheck-cmdsubst: [{mascheck-url-prefix}/various/cmd-subst/[12, \
+:ref-mascheck-cmdsubst: [{mascheck-url-prefix}/various/cmd-subst/[5, \
     title={mascheck-title-prefix} \
           - {quot}$( ){quot} command substitution vs. embedded {quot}){quot}]]
-:ref-autoconf-subst: [{autoconf-url-prefix}/Shell-Substitutions.html[13, \
+:ref-autoconf-subst: [{autoconf-url-prefix}/Shell-Substitutions.html[6, \
     title={autoconf-title-prefix} - Shell Substitutions]]
-:ref-posix-shcmdlang: [{posix-url-prefix}/utilities/V3_chap02.html[14, \
+:ref-posix-shcmdlang: [{posix-url-prefix}/utilities/V3_chap02.html[7, \
     title="{posix-title-prefix} \
            - Volume 3, Chapter 2 ({quot}Shell Command Language{quot})"]]
-:ref-etalabs-shtricks: [https://www.etalabs.net/sh_tricks.html[15, \
+:ref-etalabs-shtricks: [https://www.etalabs.net/sh_tricks.html[8, \
     title=Rich's sh (POSIX shell) tricks]]
-:ref-wooledge-faq074: [{wooledge-url-prefix}/BashFAQ/074[16, \
+:ref-wooledge-faq074: [{wooledge-url-prefix}/BashFAQ/074[9, \
     title={wooledge-title-prefix} - BashFAQ/074 - How do I get the \
           effects of those nifty Bash Parameter Expansions in older shells?]]
-:ref-mascheck-bourneargs: [{mascheck-url-prefix}/various/bourne_args/[17, \
+:ref-mascheck-bourneargs: [{mascheck-url-prefix}/various/bourne_args/[10, \
     title={mascheck-title-prefix} - What does ${1+{quot}$@{quot}} mean]]
+:ref-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[11, \
+    title={mascheck-title-prefix} - echo(1) and printf(1)]]
+:ref-wooledge-faq035: [{wooledge-url-prefix}/BashFAQ/035[12, \
+    title={wooledge-title-prefix} - BashFAQ/035 - How can I handle \
+          command-line options and arguments in my script easily?]]
+:ref-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[13, \
+    title={mascheck-title-prefix} - Separating arguments from options]]
+:ref-posix-test: [{posix-url-prefix}/utilities/test.html[14, \
+    title="{posix-title-prefix} \
+           - Volume 3, Chapter 4 ({quot}Utilities: test{quot})"]]
+:ref-mascheck-test: [{mascheck-url-prefix}/various/test/[15, \
+    title={mascheck-title-prefix} \
+          - {quot}test{quot} operator robustness in various shells]]
+:ref-xhack: [https://www.vidarholen.net/contents/blog/?p=1035[16, \
+    title=Vidar's Blog - What exactly was the point of \
+            [ {quot}x$var{quot} = {quot}xval{quot} \]?]]
+:ref-autoconf-vars: [{autoconf-url-prefix}/Special-Shell-Variables.html[17, \
+    title={autoconf-title-prefix} - Special Shell Variables]]
 :ref-mascheck-ifs: [{mascheck-url-prefix}/various/ifs[18, \
     title={mascheck-title-prefix} \
           - IFS handling in various shells concerning $* and $@]]
