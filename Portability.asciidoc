@@ -93,80 +93,7 @@ contents to a satisfactory degree.  For example:
 var=`cmd` && test "x$var" != x
 
 
-== Substitutions
-
-* Traditional Bourne shells (other than Schily^{ref-mascheck-bourne}^)
-do not implement the `$(...)` syntax for command
-substitution.^{ref-mascheck-cmdsubst}{ref-autoconf-subst}{ref-lintsh}^
-Use `{backtick}...{backtick}` instead.
-
-* Trailing line feeds are removed from the result of command
-substitution.^{ref-autoconf-subst}{ref-posix-shcmdlang}^  The usual
-technique for preserving them,
-`var={backtick}cmd;{nbsp}echo{nbsp}.{backtick};
-var=${var%.}`,^{ref-etalabs-shtricks}^ cannot be used in Bourne shells
-due to the absence of `${var%.}`.  Instead, quote the result and pass it
-to `eval`:^{ref-etalabs-shtricks}^
-+
---
-[source]
-sed_script="s/'/'\\\\''/g;1s/^/'/;\$s/\$/'/"
-var=`cmd | sed "$sed_script"`
-eval "var=$var"
-
-This assumes that `cmd` appends a final newline (à la `dirname`).
-Otherwise, use `{{nbsp}cmd; echo;{nbsp}}` to ensure that `sed` receives
-valid text input.
---
-
-* Bourne shells lack `${var%word}` and its
-siblings,^{ref-autoconf-subst}^ so use an external tool
-instead.^{ref-wooledge-faq074}^  If `var` is known to not contain line
-feeds, a straightforward command substitution might suffice:
-+
---
-[source]
-newvar=`sed 's/suffix$//' <<EOF
-$oldvar
-EOF
-`
-
-To handle arbitrary values of `var`, quote the result and pass it to
-`eval`:^{ref-etalabs-shtricks}^
-
-[source]
-sed_script="s/'/'\\\\''/g;1s/^/'/;\$s/suffix\$/'/"
-newvar=`sed "$sed_script" <<EOF
-$oldvar
-EOF
-`
-eval "newvar=$newvar"
-
-This is a loose example, _not_ a recipe.  The specifics of how to best
-integrate `eval`-quoting depend strongly on how the variable is being
-modified and must be considered on a case-by-case basis.
---
-
-* If there are no positional parameters, pre-SVR3 shells and most
-derivatives^{ref-mascheck-bourne}^ expand `"$@"` to one empty word
-instead of zero
-words.^{ref-autoconf-subst}{ref-lintsh}{ref-mascheck-bourneargs}^
-The traditional workaround, `${1+"$@"}`, gets word-split by pre-4.3.0
-zsh in sh emulation
-mode.^{ref-autoconf-subst}{ref-lintsh}{ref-mascheck-bourneargs}^
-Instead use something like:^{ref-autoconf-subst}{ref-lintsh}^
-+
-[source]
-case $# in
-    0) cmd ;;
-    *) cmd "$@" ;;
-esac
-
-* In traditional Bourne shells, `"$@"` is affected by `IFS`; see
-<<variables>>.
-
-
-== Utilities
+== Commands
 
 * `echo` is only portable if invoked without flags or C-style escape
 sequences.^{ref-lintsh}{ref-autoconf-builtins}{ref-mascheck-echoprintf}^
@@ -287,6 +214,79 @@ var_is_set=no
 # cmd3 not executed
 test "$var_is_set" = yes && cmd3 "$var"
 ----
+
+
+== Substitutions
+
+* Traditional Bourne shells (other than Schily^{ref-mascheck-bourne}^)
+do not implement the `$(...)` syntax for command
+substitution.^{ref-mascheck-cmdsubst}{ref-autoconf-subst}{ref-lintsh}^
+Use `{backtick}...{backtick}` instead.
+
+* Trailing line feeds are removed from the result of command
+substitution.^{ref-autoconf-subst}{ref-posix-shcmdlang}^  The usual
+technique for preserving them,
+`var={backtick}cmd;{nbsp}echo{nbsp}.{backtick};
+var=${var%.}`,^{ref-etalabs-shtricks}^ cannot be used in Bourne shells
+due to the absence of `${var%.}`.  Instead, quote the result and pass it
+to `eval`:^{ref-etalabs-shtricks}^
++
+--
+[source]
+sed_script="s/'/'\\\\''/g;1s/^/'/;\$s/\$/'/"
+var=`cmd | sed "$sed_script"`
+eval "var=$var"
+
+This assumes that `cmd` appends a final newline (à la `dirname`).
+Otherwise, use `{{nbsp}cmd; echo;{nbsp}}` to ensure that `sed` receives
+valid text input.
+--
+
+* Bourne shells lack `${var%word}` and its
+siblings,^{ref-autoconf-subst}^ so use an external tool
+instead.^{ref-wooledge-faq074}^  If `var` is known to not contain line
+feeds, a straightforward command substitution might suffice:
++
+--
+[source]
+newvar=`sed 's/suffix$//' <<EOF
+$oldvar
+EOF
+`
+
+To handle arbitrary values of `var`, quote the result and pass it to
+`eval`:^{ref-etalabs-shtricks}^
+
+[source]
+sed_script="s/'/'\\\\''/g;1s/^/'/;\$s/suffix\$/'/"
+newvar=`sed "$sed_script" <<EOF
+$oldvar
+EOF
+`
+eval "newvar=$newvar"
+
+This is a loose example, _not_ a recipe.  The specifics of how to best
+integrate `eval`-quoting depend strongly on how the variable is being
+modified and must be considered on a case-by-case basis.
+--
+
+* If there are no positional parameters, pre-SVR3 shells and most
+derivatives^{ref-mascheck-bourne}^ expand `"$@"` to one empty word
+instead of zero
+words.^{ref-autoconf-subst}{ref-lintsh}{ref-mascheck-bourneargs}^
+The traditional workaround, `${1+"$@"}`, gets word-split by pre-4.3.0
+zsh in sh emulation
+mode.^{ref-autoconf-subst}{ref-lintsh}{ref-mascheck-bourneargs}^
+Instead use something like:^{ref-autoconf-subst}{ref-lintsh}^
++
+[source]
+case $# in
+    0) cmd ;;
+    *) cmd "$@" ;;
+esac
+
+* In traditional Bourne shells, `"$@"` is affected by `IFS`; see
+<<variables>>.
 
 
 ifndef::env-github[[#variables]]
