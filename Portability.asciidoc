@@ -184,6 +184,9 @@ $var
 EOF
 --
 
+* In some shells, `exit` with no arguments exits with a status of 0
+instead of `$?`.  Use `exit "$?"` to be sure.^{ref-autoconf-builtins}^
+
 * Pre-SVR3 shells and derivatives lack
 `getopts`.^{ref-mascheck-bourne}^  Process options
 manually.^{ref-wooledge-faq035}^
