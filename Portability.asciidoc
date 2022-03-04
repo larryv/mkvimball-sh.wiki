@@ -70,15 +70,17 @@
           - IFS handling in various shells concerning $* and $@]]
 
 
-Since `mkvimball-sh` is such a simple project, my secondary goal is to
-make it portable to the point of absurdity.  "Could this work on UNIX
-System{nbsp}III?" is a practical concern for approximately no one.
+Since `mkvimball-sh` is pretty simple, my secondary goal is to make it
+portable to the point of absurdity.  "Could this theoretically work on
+UNIX System{nbsp}III?" is a practical concern for approximately no one.
 
 These are some notes on portability issues and idioms relevant to
 `mkvimball-sh` specifically.  They are meant to keep the source code
 from becoming 99% comments, not to be a comprehensive reference for
 excessively portable shell scripting.  (For that, explore the linked
-resources.)
+resources.)  Error checking is largely omitted, for brevity.  Specifics
+about affected shells are also largely omitted, for brevity and because
+I don't know them.
 
 
 == Assignments
@@ -93,9 +95,9 @@ var=`cmd` && test "x$var" != x
 
 == Substitutions
 
-* Other than Schily,^{ref-mascheck-bourne}^ traditional Bourne shells do
-not implement the `$(...)` syntax for command
-substitutions.^{ref-mascheck-cmdsubst}{ref-autoconf-subst}{ref-lintsh}^
+* Traditional Bourne shells (other than Schily^{ref-mascheck-bourne}^)
+do not implement the `$(...)` syntax for command
+substitution.^{ref-mascheck-cmdsubst}{ref-autoconf-subst}{ref-lintsh}^
 Use `{backtick}...{backtick}` instead.
 
 * Trailing line feeds are removed from the result of command
@@ -152,7 +154,7 @@ words.^{ref-autoconf-subst}{ref-lintsh}{ref-mascheck-bourneargs}^
 The traditional workaround, `${1+"$@"}`, gets word-split by pre-4.3.0
 zsh in sh emulation
 mode.^{ref-autoconf-subst}{ref-lintsh}{ref-mascheck-bourneargs}^
-Instead use:^{ref-autoconf-subst}{ref-lintsh}^
+Instead use something like:^{ref-autoconf-subst}{ref-lintsh}^
 +
 [source]
 case $# in
@@ -176,7 +178,7 @@ cat <<EOF
 $var
 EOF
 
-Instead of `echo{nbsp}"$var"{nbsp}|{nbsp}cmd`, use:
+Instead of `echo{nbsp}"$var" | cmd`, use:
 
 [source]
 cmd <<EOF
@@ -203,7 +205,7 @@ cat <<EOF
 $var
 EOF
 
-Instead of `printf{nbsp}%s\\n{nbsp}"$var"{nbsp}|{nbsp}cmd`, use:
+Instead of `printf{nbsp}%s\\n{nbsp}"$var" | cmd`, use:
 
 [source]
 cmd <<EOF
