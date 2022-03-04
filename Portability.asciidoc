@@ -28,10 +28,10 @@
     title={autoconf-title-prefix} - Assignments]]
 :ref-autoconf-builtins: [{autoconf-url-prefix}/Limitations-of-Builtins.html[2, \
     title={autoconf-title-prefix} - Limitations of Shell Builtins]]
-:ref-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[3, \
-    title={mascheck-title-prefix} - echo(1) and printf(1)]]
-:ref-lintsh: [https://code.dogmap.org/lintsh/[4, \
+:ref-lintsh: [https://code.dogmap.org/lintsh/[3, \
     title=Paul Jarc's software - lintsh]]
+:ref-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[4, \
+    title={mascheck-title-prefix} - echo(1) and printf(1)]]
 :ref-mascheck-bourne: [{mascheck-url-prefix}/bourne/[5, \
     title={mascheck-title-prefix} - The Traditional Bourne Shell Family]]
 :ref-wooledge-faq035: [{wooledge-url-prefix}/BashFAQ/035[6, \
@@ -95,8 +95,20 @@ var=`cmd` && test "x$var" != x
 
 == Commands
 
+* The exit status of `case` varies between shells if no patterns match
+or if a matched pattern has no
+commands.^{ref-autoconf-builtins}{ref-lintsh}^  Explicitly specify every
+pattern and command list to ensure consistent behavior:^{ref-lintsh}^
++
+[source]
+case $var in
+    pat1) : ;;
+    pat2) cmd ;;
+    *) : ;;
+esac
+
 * `echo` is only portable if invoked without flags or C-style escape
-sequences.^{ref-autoconf-builtins}{ref-mascheck-echoprintf}{ref-lintsh}^
+sequences.^{ref-autoconf-builtins}{ref-lintsh}{ref-mascheck-echoprintf}^
 Instead of `echo{nbsp}"$var"`, use:^{ref-autoconf-builtins}^
 +
 --
@@ -113,7 +125,7 @@ $var
 EOF
 --
 
-* In some shells, `exit` with no arguments exits with a status of 0
+* In some shells, `exit` with no arguments exits with a status of zero
 instead of `$?`.  Use `exit "$?"` to be sure.^{ref-autoconf-builtins}^
 
 * Pre-SVR3 shells and derivatives lack
