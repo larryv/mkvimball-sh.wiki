@@ -88,21 +88,21 @@ I don't know them.
 
 === Assignments
 
-* The exit status of `var={backtick}cmd{backtick}` is always zero on QNX
+The exit status of `var={backtick}cmd{backtick}` is always zero on QNX
 4.25.^{ref-autoconf-assign}^  Mitigate this by validating the variable
 contents to a satisfactory degree.  For example:
-+
+
 [source]
 var=`cmd` && test "x$var" != x
 
 
 === `case`
 
-* The exit status of `case` varies between shells if no patterns match
-or if a matched pattern has no
+The exit status of `case` varies between shells if no patterns match or
+if a matched pattern has no
 commands.^{ref-autoconf-builtins}{ref-lintsh}^  Explicitly specify every
 pattern and command list to ensure consistent behavior:^{ref-lintsh}^
-+
+
 [source]
 case $var in
     pat1) : ;;
@@ -113,20 +113,19 @@ esac
 
 === Command substitution
 
-* Traditional Bourne shells (other than Schily^{ref-mascheck-bourne}^)
-do not implement the `$(...)` syntax for command
+Traditional Bourne shells (other than Schily^{ref-mascheck-bourne}^) do
+not implement the `$(...)` syntax for command
 substitution.^{ref-lintsh}{ref-mascheck-cmdsubst}{ref-autoconf-subst}^
 Use `{backtick}...{backtick}` instead.
 
-* Trailing line feeds are removed from the result of command
+Trailing line feeds are removed from the result of command
 substitution.^{ref-autoconf-subst}{ref-posix-shcmdlang}^  The usual
 technique for preserving them,
 `var={backtick}cmd;{nbsp}echo{nbsp}.{backtick};
 var=${var%.}`,^{ref-etalabs-shtricks}^ cannot be used in Bourne shells
 due to the absence of `${var%.}`.  Instead, quote the result and pass it
 to `eval`:^{ref-etalabs-shtricks}^
-+
---
+
 [source]
 sed_script="s/'/'\\\\''/g;1s/^/'/;\$s/\$/'/"
 var=`cmd | sed "$sed_script"`
@@ -135,17 +134,15 @@ eval "var=$var"
 This assumes that `cmd` appends a final newline (à la `dirname`).
 Otherwise, use `{{nbsp}cmd; echo;{nbsp}}` to ensure that `sed` receives
 valid text input.
---
 
 
 === Parameter expansion
 
-* Bourne shells lack `${var%word}` and its
-siblings,^{ref-autoconf-subst}^ so use an external tool
-instead.^{ref-wooledge-faq074}^  If `var` is known to not contain line
-feeds, a straightforward command substitution might suffice:
-+
---
+Bourne shells lack `${var%word}` and its siblings,^{ref-autoconf-subst}^
+so use an external tool instead.^{ref-wooledge-faq074}^  If `var` is
+known to not contain line feeds, a straightforward command substitution
+might suffice:
+
 [source]
 newvar=`sed 's/suffix$//' <<EOF
 $oldvar
@@ -166,9 +163,8 @@ eval "newvar=$newvar"
 This is a loose example, _not_ a recipe.  The specifics of how to best
 integrate `eval`-quoting depend strongly on how the variable is being
 modified and must be considered on a case-by-case basis.
---
 
-* If there are no positional parameters, pre-SVR3 shells and most
+If there are no positional parameters, pre-SVR3 shells and most
 derivatives^{ref-mascheck-bourne}^ expand `"$@"` to one empty word
 instead of zero
 words.^{ref-lintsh}{ref-autoconf-subst}{ref-mascheck-bourneargs}^
@@ -176,14 +172,14 @@ The traditional workaround, `${1+"$@"}`, gets word-split by pre-4.3.0
 zsh in sh emulation
 mode.^{ref-lintsh}{ref-autoconf-subst}{ref-mascheck-bourneargs}^
 Instead use something like:^{ref-lintsh}{ref-autoconf-subst}^
-+
+
 [source]
 case $# in
     0) cmd ;;
     *) cmd "$@" ;;
 esac
 
-* In traditional Bourne shells, `"$@"` is affected by `IFS`; see
+In traditional Bourne shells, `"$@"` is affected by `IFS`; see
 <<variables>>.
 
 
@@ -192,11 +188,10 @@ esac
 
 === `echo`
 
-* `echo` is only portable if invoked without flags or C-style escape
+`echo` is only portable if invoked without flags or C-style escape
 sequences.^{ref-autoconf-builtins}{ref-lintsh}{ref-mascheck-echoprintf}^
 Instead of `echo{nbsp}"$var"`, use:^{ref-autoconf-builtins}^
-+
---
+
 [source]
 cat <<EOF
 $var
@@ -208,31 +203,28 @@ Instead of `echo{nbsp}"$var" | cmd`, use:
 cmd <<EOF
 $var
 EOF
---
 
 
 === `exit`
 
-* In some shells, `exit` with no arguments exits with a status of zero
+In some shells, `exit` with no arguments exits with a status of zero
 instead of `$?`.  Use `exit "$?"` to be sure.^{ref-autoconf-builtins}^
 
 
 === `getopts`
 
-* Pre-SVR3 shells and derivatives lack
-`getopts`.^{ref-mascheck-bourne}^  Process options
-manually.^{ref-wooledge-faq035}^
+Pre-SVR3 shells and derivatives lack `getopts`.^{ref-mascheck-bourne}^
+Process options manually.^{ref-wooledge-faq035}^
 
 
 === `printf`
 
-* Systems preceding Version 9 Unix lack
+Systems preceding Version 9 Unix lack
 `printf`.^{ref-mascheck-echoprintf}^  On Solaris 2.5.1 through 10,
 `/usr/bin/printf` cannot handle large outputs
 reliably.^{ref-autoconf-builtins}^  Instead of
 `printf{nbsp}%s\\n{nbsp}"$var"`, use:^{ref-autoconf-builtins}^
-+
---
+
 [source]
 cat <<EOF
 $var
@@ -247,29 +239,26 @@ EOF
 
 (I haven't come across a generically satisfactory alternative for
 `printf{nbsp}%s{nbsp}"$var"`, but I haven't needed one.)
---
 
 
 === `read`
 
-* In most Bourne shells (except the Heirloom, Schily, and SVR4.2MP2
+In most Bourne shells (except the Heirloom, Schily, and SVR4.2MP2
 shells^{ref-mascheck-bourne}^), `read` does not recognize
 `-r`.^{ref-autoconf-builtins}^  Consider escaping backslashes in the
 input:
-+
+
 [source]
 sed 's/\\/\\&/g' | read line
 
 
 === `set`
 
-* In the Version 7 Unix shell and most
-derivatives^{ref-mascheck-bourne}^, `set` does not treat `--` as
-a delimiter between options and operands.^{ref-mascheck-sethyphen}^
-Instead of `set{nbsp}--{nbsp}-arg`,
+In the Version 7 Unix shell and most derivatives^{ref-mascheck-bourne}^,
+`set` does not treat `--` as a delimiter between options and
+operands.^{ref-mascheck-sethyphen}^ Instead of `set{nbsp}--{nbsp}-arg`,
 use:^{ref-autoconf-builtins}{ref-mascheck-sethyphen}^
-+
---
+
 [source]
 set x -arg
 shift
@@ -282,15 +271,13 @@ use:^{ref-autoconf-builtins}{ref-lintsh}{ref-mascheck-sethyphen}^
 [source]
 set x
 shift
---
 
 
 === `test`
 
-* Version 7 Unix (and possibly derivatives) only has `test`, not
+Version 7 Unix (and possibly derivatives) only has `test`, not
 `[`.^{ref-mascheck-bourne}^
-+
---
+
 All of `test _str_`, `test ! _str_`, `test -n _str_`, `test -z _str_`,
 `test _str1_ = _str2_`, and `test _str1_ != _str2_` mishandle certain
 operands in one shell or
@@ -311,16 +298,15 @@ test "x$var" != xval
 test "x$var1" = "x$var2"
 test "x$var1" != "x$var2"
 ----
---
 
 
 === `unset`
 
-* Pre-SVR2 shells and derivatives lack
+Pre-SVR2 shells and derivatives lack
 `unset`.^{ref-autoconf-builtins}{ref-mascheck-bourne}^  For some
 variables, setting an empty or default value^{ref-autoconf-vars}^ works
 just as well.  For others, it may be feasible to use a proxy variable:
-+
+
 ----
 # initialize
 var_is_set=no
@@ -348,10 +334,9 @@ ifndef::env-github[[#variables]]
 
 === `IFS`
 
-* Most traditional Bourne shells import `IFS` from the
+Most traditional Bourne shells import `IFS` from the
 environment.^{ref-mascheck-bourne}{ref-autoconf-vars}^
-+
---
+
 Bourne shells use `IFS` to word-split all unquoted strings, not just the
 results of unquoted expansions.^{ref-lintsh}^
 
@@ -372,4 +357,3 @@ IFS=$sp$tab$lf
 
 (Unsetting it does not work in Bourne shells and some older
 Bourne-compatible ones.^{ref-mascheck-ifs}^)
---
