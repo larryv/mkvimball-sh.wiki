@@ -155,6 +155,14 @@ EOF
 `printf{nbsp}%s{nbsp}"$var"`, but I haven't needed one.)
 --
 
+* In most Bourne shells (except the Heirloom, Schily, and SVR4.2MP2
+shells^{ref-mascheck-bourne}^), `read` does not recognize
+`-r`.^{ref-autoconf-builtins}^  Consider escaping backslashes in the
+input:
++
+[source]
+sed 's/\\/\\&/g' | read line
+
 * In the Version 7 Unix shell and most
 derivatives^{ref-mascheck-bourne}^, `set` does not treat `--` as
 a delimiter between options and operands.^{ref-mascheck-sethyphen}^
