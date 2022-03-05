@@ -103,8 +103,8 @@ ifndef::env-github[[#case]]
 
 The exit status of `case` varies between shells if no patterns match or
 if a matched pattern has no
-commands.^{ref-autoconf-builtins}{ref-lintsh}^  Explicitly specify every
-pattern and command list to ensure consistent behavior:^{ref-lintsh}^
+commands.^{ref-autoconf-builtins}{ref-lintsh}^  To ensure consistent
+behavior, specify every pattern and command list:^{ref-lintsh}^
 
 [source]
 case $var in
@@ -116,8 +116,8 @@ esac
 
 === Command substitution
 
-Traditional Bourne shells (other than Schily^{ref-mascheck-bourne}^) do
-not implement the `$(...)` syntax for command
+Bourne shells (other than Schily^{ref-mascheck-bourne}^) do not
+implement the `$(...)` syntax for command
 substitution.^{ref-lintsh}{ref-mascheck-cmdsubst}{ref-autoconf-subst}^
 Use `{backtick}...{backtick}` instead.
 
@@ -179,9 +179,9 @@ EOF
 `
 eval "newvar=$newvar"
 
-This is a loose example, _not_ a recipe.  The specifics of how to best
+(This is a loose example, _not_ a recipe.  The specifics of how to best
 integrate `eval`-quoting depend strongly on how the variable is being
-modified and must be considered on a case-by-case basis.
+modified and must be considered on a case-by-case basis.)
 
 If there are no positional parameters, pre-SVR3 shells and most
 derivatives^{ref-mascheck-bourne}^ expand `"$@"` to one empty word
@@ -198,8 +198,7 @@ case $# in
     *) cmd "$@" ;;
 esac
 
-In traditional Bourne shells, `"$@"` is affected by `IFS`; see
-<<variables>>.
+In Bourne shells, `"$@"` is <<ifs,affected by `IFS`>>.
 
 
 == Utilities
@@ -227,7 +226,8 @@ EOF
 === `exit`
 
 In some shells, `exit` with no arguments exits with a status of zero
-instead of `$?`.  Use `exit "$?"` to be sure.^{ref-autoconf-builtins}^
+instead of `$?`.  Use `exit{nbsp}"$?"` to be
+sure.^{ref-autoconf-builtins}^
 
 
 === `getopts`
@@ -238,9 +238,8 @@ Process options manually.^{ref-wooledge-faq035}^
 
 === `printf`
 
-Systems preceding Version 9 Unix lack
-`printf`.^{ref-mascheck-echoprintf}^  On Solaris 2.5.1 through 10,
-`/usr/bin/printf` cannot handle large outputs
+Systems preceding V9 lack `printf`.^{ref-mascheck-echoprintf}^  On
+Solaris 2.5.1 through 10, `/usr/bin/printf` cannot handle large outputs
 reliably.^{ref-autoconf-builtins}^  Instead of
 `printf{nbsp}%s\\n{nbsp}"$var"`, use:^{ref-autoconf-builtins}^
 
@@ -273,8 +272,8 @@ sed 's/\\/\\&/g' | read line
 
 === `set`
 
-In the Version 7 Unix shell and most derivatives^{ref-mascheck-bourne}^,
-`set` does not treat `--` as a delimiter between options and
+In the V7 shell and most derivatives^{ref-mascheck-bourne}^, `set` does
+not treat `--` as a delimiter between options and
 operands.^{ref-mascheck-sethyphen}^ Instead of `set{nbsp}--{nbsp}-arg`,
 use:^{ref-autoconf-builtins}{ref-mascheck-sethyphen}^
 
@@ -294,7 +293,7 @@ shift
 
 === `test`
 
-Version 7 Unix (and possibly derivatives) only has `test`, not
+V7 (and possibly derivatives) only has `test`, not
 `[`.^{ref-mascheck-bourne}^
 
 All of `test _str_`, `test ! _str_`, `test -n _str_`, `test -z _str_`,
@@ -351,9 +350,10 @@ ifndef::env-github[[#variables]]
 == Variables
 
 
+ifndef::env-github[[#ifs]]
 === `IFS`
 
-Most traditional Bourne shells import `IFS` from the
+Most Bourne shells import `IFS` from the
 environment.^{ref-mascheck-bourne}{ref-autoconf-vars}^
 
 Bourne shells use `IFS` to word-split all unquoted strings, not just the
