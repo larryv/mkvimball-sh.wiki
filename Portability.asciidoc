@@ -42,30 +42,32 @@
            - Volume 3, Chapter 2 ({quot}Shell Command Language{quot})"]]
 :ref-etalabs-shtricks: [https://www.etalabs.net/sh_tricks.html[8, \
     title=Rich's sh (POSIX shell) tricks]]
-:ref-wooledge-faq074: [{wooledge-url-prefix}/BashFAQ/074[9, \
+:ref-mascheck-pipeexitstatus: [{mascheck-url-prefix}/bourne/pipe_exitstatus.html[9, \
+    title={mascheck-title-prefix} - Exit status of a pipeline]]
+:ref-wooledge-faq074: [{wooledge-url-prefix}/BashFAQ/074[10, \
     title={wooledge-title-prefix} - BashFAQ/074 - How do I get the \
           effects of those nifty Bash Parameter Expansions in older shells?]]
-:ref-mascheck-bourneargs: [{mascheck-url-prefix}/various/bourne_args/[10, \
+:ref-mascheck-bourneargs: [{mascheck-url-prefix}/various/bourne_args/[11, \
     title={mascheck-title-prefix} - What does ${1+{quot}$@{quot}} mean]]
-:ref-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[11, \
+:ref-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[12, \
     title={mascheck-title-prefix} - echo(1) and printf(1)]]
-:ref-wooledge-faq035: [{wooledge-url-prefix}/BashFAQ/035[12, \
+:ref-wooledge-faq035: [{wooledge-url-prefix}/BashFAQ/035[13, \
     title={wooledge-title-prefix} - BashFAQ/035 - How can I handle \
           command-line options and arguments in my script easily?]]
-:ref-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[13, \
+:ref-mascheck-sethyphen: [{mascheck-url-prefix}/bourne/set-.html[14, \
     title={mascheck-title-prefix} - Separating arguments from options]]
-:ref-posix-test: [{posix-url-prefix}/utilities/test.html[14, \
+:ref-posix-test: [{posix-url-prefix}/utilities/test.html[15, \
     title="{posix-title-prefix} \
            - Volume 3, Chapter 4 ({quot}Utilities: test{quot})"]]
-:ref-mascheck-test: [{mascheck-url-prefix}/various/test/[15, \
+:ref-mascheck-test: [{mascheck-url-prefix}/various/test/[16, \
     title={mascheck-title-prefix} \
           - {quot}test{quot} operator robustness in various shells]]
-:ref-xhack: [https://www.vidarholen.net/contents/blog/?p=1035[16, \
+:ref-xhack: [https://www.vidarholen.net/contents/blog/?p=1035[17, \
     title=Vidar's Blog - What exactly was the point of \
             [ {quot}x$var{quot} = {quot}xval{quot} \]?]]
-:ref-autoconf-vars: [{autoconf-url-prefix}/Special-Shell-Variables.html[17, \
+:ref-autoconf-vars: [{autoconf-url-prefix}/Special-Shell-Variables.html[18, \
     title={autoconf-title-prefix} - Special Shell Variables]]
-:ref-mascheck-ifs: [{mascheck-url-prefix}/various/ifs[18, \
+:ref-mascheck-ifs: [{mascheck-url-prefix}/various/ifs[19, \
     title={mascheck-title-prefix} \
           - IFS handling in various shells concerning $* and $@]]
 
@@ -96,6 +98,7 @@ contents to a satisfactory degree.  For example:
 var=`cmd` && test "x$var" != x
 
 
+ifndef::env-github[[#case]]
 === `case`
 
 The exit status of `case` varies between shells if no patterns match or
@@ -134,6 +137,22 @@ eval "var=$var"
 This assumes that `cmd` appends a final newline (à la `dirname`).
 Otherwise, use `{{nbsp}cmd; echo;{nbsp}}` to ensure that `sed` receives
 valid text input.
+
+
+=== Lists and pipelines
+
+Lists and pipelines should ensure that the commands that determine their
+exit statuses cannot produce spurious ones.  For pipelines in the V7 and
+System III shells and their derivatives,^{ref-mascheck-bourne}^ that
+includes the first command.^{ref-mascheck-pipeexitstatus}^  For example,
+this pipeline accounts for <<case,issues with `case`>>:
+
+[source]
+case $var in
+    pat1) cmd1 ;;
+    pat2) cmd2 ;;
+    *) : ;;
+esac | cmd3
 
 
 === Parameter expansion
