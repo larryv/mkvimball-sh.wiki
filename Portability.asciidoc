@@ -42,13 +42,13 @@
            - Volume 3, Chapter 2 ({quot}Shell Command Language{quot})"]]
 :ref-etalabs-shtricks: [https://www.etalabs.net/sh_tricks.html[8, \
     title=Rich's sh (POSIX shell) tricks]]
-:ref-mascheck-pipeexitstatus: [{mascheck-url-prefix}/bourne/pipe_exitstatus.html[9, \
+:ref-mascheck-bourneargs: [{mascheck-url-prefix}/various/bourne_args/[9, \
+    title={mascheck-title-prefix} - What does ${1+{quot}$@{quot}} mean]]
+:ref-mascheck-pipeexitstatus: [{mascheck-url-prefix}/bourne/pipe_exitstatus.html[10, \
     title={mascheck-title-prefix} - Exit status of a pipeline]]
-:ref-wooledge-faq074: [{wooledge-url-prefix}/BashFAQ/074[10, \
+:ref-wooledge-faq074: [{wooledge-url-prefix}/BashFAQ/074[11, \
     title={wooledge-title-prefix} - BashFAQ/074 - How do I get the \
           effects of those nifty Bash Parameter Expansions in older shells?]]
-:ref-mascheck-bourneargs: [{mascheck-url-prefix}/various/bourne_args/[11, \
-    title={mascheck-title-prefix} - What does ${1+{quot}$@{quot}} mean]]
 :ref-mascheck-echoprintf: [{mascheck-url-prefix}/various/echo+printf/[12, \
     title={mascheck-title-prefix} - echo(1) and printf(1)]]
 :ref-wooledge-faq035: [{wooledge-url-prefix}/BashFAQ/035[13, \
@@ -139,6 +139,31 @@ Otherwise, use `{{nbsp}cmd; echo;{nbsp}}` to ensure that `sed` receives
 valid text input.
 
 
+=== `for`
+
+In the Solaris Bourne shell (and possibly others), a `for` loop that
+never iterates has the exit status of the previous
+command.^{ref-lintsh}^  To ensure the POSIX
+behavior,^{ref-posix-shcmdlang}^ precede the loop with `:` or
+`true`:^{ref-lintsh}^
+
+[source]
+:
+for var in $possibly_empty_var; do
+    cmd "$var"
+done
+
+When looping over the positional parameters, do so implicitly to avoid
+<<parameter-expansion,issues with
+`"$@"`>>:^{ref-autoconf-builtins}{ref-mascheck-bourneargs}^
+
+[source]
+for var
+do
+    cmd "$var"
+done
+
+
 === Lists and pipelines
 
 Lists and pipelines should ensure that the commands that determine their
@@ -155,6 +180,7 @@ case $var in
 esac | cmd3
 
 
+ifndef::env-github[[#parameter-expansion]]
 === Parameter expansion
 
 Bourne shells lack `${var%word}` and its siblings,^{ref-autoconf-subst}^
