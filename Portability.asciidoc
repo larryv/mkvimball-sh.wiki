@@ -88,6 +88,7 @@ I don't know them.
 == Language
 
 
+ifndef::env-github[[#assignments]]
 === Assignments
 
 The exit status of `var={backtick}cmd{backtick}` is always zero on QNX
@@ -120,6 +121,27 @@ Bourne shells (other than Schily^{ref-mascheck-bourne}^) do not
 implement the `$(...)` syntax for command
 substitution.^{ref-lintsh}{ref-mascheck-cmdsubst}{ref-autoconf-subst}^
 Use `{backtick}...{backtick}` instead.
+
+Consider assigning command substitutions to variables directly:
+
+[source]
+var1=`cmd1` && test "x$var1" != x || exit "$?"
+var2="prefix${var1}suffix"
+cmd2 "$var2"
+
+This permits <<assignments,validating the results>> before proceeding
+and sidesteps several issues:
+
+* Neither `"{backtick}..."..."...{backtick}"` nor
+`"{backtick}...\"...\"...{backtick}"` is portable.^{ref-autoconf-subst}^
+
+* Upon receiving a fatal or trapped signal during a command
+substitution, some shells erroneously execute the enclosing
+command.^{ref-autoconf-subst}^
+
+* The MSYS shell may mishandle command substitutions embedded in double
+quotes if they don't close together (i.e.,
+`"{backtick}cmd{backtick}{nbsp}suffix"`).^{ref-autoconf-subst}^
 
 Trailing line feeds are removed from the result of command
 substitution.^{ref-autoconf-subst}{ref-posix-shcmdlang}^  The usual
