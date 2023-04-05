@@ -3,7 +3,7 @@
 //
 // SPDX-License-Identifier: CC0-1.0
 //
-// Written in 2022 by Lawrence Velázquez <vq@larryv.me>.
+// Written in 2022-2023 by Lawrence Velázquez <vq@larryv.me>.
 //
 // To the extent possible under law, the author(s) have dedicated all
 // copyright and related and neighboring rights to this work to the
@@ -21,4 +21,4 @@ Welcome to the `mkvimball-sh` wiki!
 
 .https://www.flickr.com/people/jezarnold/[Jez Arnold,title=About Jez Arnold - Flickr], https://creativecommons.org/licenses/by-sa/2.0[CC BY-SA 2.0,title=Creative Commons - Attribution-ShareAlike 2.0 Generic], via Wikimedia Commons
 [link=https://commons.wikimedia.org/wiki/File:Tumbleweed_rolling.jpg]
-image::https://upload.wikimedia.org/wikipedia/commons/f/fa/Tumbleweed_rolling.jpg[Tumbleweed rolling over a dirt road under a blue sky.]
+image::Tumbleweed_rolling.jpg[Tumbleweed rolling over a dirt road under a blue sky.]
