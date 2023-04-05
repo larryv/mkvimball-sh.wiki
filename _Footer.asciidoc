@@ -15,7 +15,14 @@
 // <https://creativecommons.org/publicdomain/zero/1.0/>.
 
 
+:link-cc0: https://creativecommons.org/publicdomain/zero/1.0/
+:title-cc0: Creative Commons - CC0 1.0 Universal Public Domain Dedication
+ifdef::env-github[]
+:link-cc0: link:COPYING.txt
+:title-cc0: CC0 1.0 Universal Public Domain Dedication
+endif::[]
+
 To the extent possible under law, the author has
-https://creativecommons.org/publicdomain/zero/1.0/[waived, title=Creative Commons - CC0 1.0 Universal Public Domain Dedication]
+{link-cc0}[waived, title={title-cc0}]
 all copyright and related or neighboring rights to the `mkvimball-sh`
 wiki.  This work is published from the United States of America.
