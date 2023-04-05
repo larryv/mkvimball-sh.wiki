@@ -3,7 +3,7 @@
 //
 // SPDX-License-Identifier: CC0-1.0
 //
-// Written in 2022 by Lawrence Velázquez <vq@larryv.me>.
+// Written in 2022-2023 by Lawrence Velázquez <vq@larryv.me>.
 //
 // To the extent possible under law, the author(s) have dedicated all
 // copyright and related and neighboring rights to this work to the
@@ -15,7 +15,7 @@
 // <https://creativecommons.org/publicdomain/zero/1.0/>.
 
 
-To the extent possible under law, the author
-https://creativecommons.org/publicdomain/zero/1.0/[has waived all copyright and related or neighboring rights,title=Creative Commons - CC0 1.0 Universal Public Domain Dedication]
-to the `mkvimball-sh` wiki.  This work is published from the United
-States of America.
+To the extent possible under law, the author has
+https://creativecommons.org/publicdomain/zero/1.0/[waived, title=Creative Commons - CC0 1.0 Universal Public Domain Dedication]
+all copyright and related or neighboring rights to the `mkvimball-sh`
+wiki.  This work is published from the United States of America.
