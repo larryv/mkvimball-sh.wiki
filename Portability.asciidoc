@@ -146,8 +146,7 @@ quotes if they don't close together (i.e.,
 Trailing line feeds are removed from the result of command
 substitution.^{ref-autoconf-subst}{ref-posix-shcmdlang}^  The usual
 technique for preserving them,
-`var={backtick}cmd;{nbsp}echo{nbsp}.{backtick};
-var=${var%.}`,^{ref-etalabs-shtricks}^ cannot be used in Bourne shells
+`var={backtick}cmd;{nbsp}echo{nbsp}.{backtick}; var=${var%.}`,^{ref-etalabs-shtricks}^ cannot be used in Bourne shells
 due to the absence of `${var%.}`.  Instead, quote the result and pass it
 to `eval`:^{ref-etalabs-shtricks}^
 
